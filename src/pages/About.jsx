@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import useSEO from '../hooks/useSEO';
 import { motion, useScroll, useTransform, useInView } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { 
@@ -717,6 +718,11 @@ const FinalMessageSection = ({ navigate }) => {
 
 const About = () => {
   const navigate = useNavigate();
+  useSEO({
+    path: '/about',
+    title: 'About HSCAura — Meet the Creator & Tech Stack',
+    description: 'Meet the sole creator and full-stack architect behind HSCAura. Learn about the tech stack, journey, and future plans of this free HSC quiz and practice platform.',
+  });
   const containerRef = useRef(null);
   const [particles, setParticles] = useState([]);
   

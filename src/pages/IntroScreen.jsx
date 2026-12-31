@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState, useCallback } from "react";
 // and sound cues are always experienced — never skipped.
 const MIN_LOADER_DURATION = 2800;
 import { useNavigate } from "react-router-dom";
+import useSEO from "../hooks/useSEO";
 import { motion, AnimatePresence, useInView, useScroll, useTransform } from "framer-motion";
 import { FaPalette, FaRocket, FaBolt, FaBrain } from "react-icons/fa";
 import ThemeSelector from "../components/ThemeSelector";
@@ -88,6 +89,7 @@ export default function IntroScreen() {
   const [eventData, setEventData] = useState(null);
   const [showAudioPrompt, setShowAudioPrompt] = useState(false);
   const navigate = useNavigate();
+  useSEO({ path: '/' });
   const videoRef = useRef(null);
   const contentRef = useRef(null);
   const containerRef = useRef(null);

@@ -213,6 +213,7 @@ function Navbar() {
             </div>
             <div className="hidden lg:flex lg:items-center lg:gap-0.5">
               <Link to="/" className={navLinkClass('/')}>Home</Link>
+              <Link to="/quiz" className={navLinkClass('/quiz')}>Quiz</Link>
               <Link to={isAuthenticated ? "/dashboard" : "/login"} className={navLinkClass('/dashboard')}>Dashboard</Link>
               <Link to={isAuthenticated ? "/leaderboard" : "/login"} className={navLinkClass('/leaderboard')}>Leaderboard</Link>
               <Link to={isAuthenticated ? "/badges" : "/login"} className={navLinkClass('/badges')}>Badges</Link>
@@ -265,6 +266,7 @@ function Navbar() {
               <p className="aura-nav-brand text-sm mb-4 px-2">NEURONERDS</p>
               <div className="space-y-1">
                 <Link to="/" onClick={() => setMenuOpen(false)} className="block aura-nav-link text-base py-2.5">Home</Link>
+                <Link to="/quiz" onClick={() => setMenuOpen(false)} className="block aura-nav-link text-base py-2.5">Quiz</Link>
                 <Link to={isAuthenticated ? "/dashboard" : "/login"} onClick={() => setMenuOpen(false)} className="block aura-nav-link text-base py-2.5">Dashboard</Link>
                 <Link to={isAuthenticated ? "/leaderboard" : "/login"} onClick={() => setMenuOpen(false)} className="block aura-nav-link text-base py-2.5">Leaderboard</Link>
                 <Link to={isAuthenticated ? "/badges" : "/login"} onClick={() => setMenuOpen(false)} className="block aura-nav-link text-base py-2.5">Badges</Link>

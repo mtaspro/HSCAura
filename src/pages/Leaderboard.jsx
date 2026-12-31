@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import useSEO from "../hooks/useSEO";
 import { motion } from "framer-motion";
 import axios from "axios";
 import { FaTh, FaList, FaTrophy, FaMedal, FaAward } from "react-icons/fa";
@@ -157,6 +158,11 @@ const TableView = ({ players, activeTab }) => {
 };
 
 export default function Leaderboard() {
+  useSEO({
+    path: '/leaderboard',
+    title: 'Leaderboard — Top HSCAura Players & Division Rankings',
+    description: 'View the top performers in HSCAura. Explore divisional and global leaderboards, battle rankings, and player stats.',
+  });
   // State management
   const [generalLeaderboard, setGeneralLeaderboard] = useState([]);
   const [battleLeaderboard, setBattleLeaderboard] = useState([]);

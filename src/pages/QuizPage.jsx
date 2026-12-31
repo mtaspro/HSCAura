@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate, useLocation, Link } from "react-router-dom";
+import useSEO from "../hooks/useSEO";
 import { motion, AnimatePresence } from "framer-motion";
 import { apiHelpers } from "../utils/api";
 import { useNotification } from "../components/NotificationSystem";
@@ -21,6 +22,11 @@ export default function QuizPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const chapter = location.state?.chapter;
+  useSEO({
+    path: '/quiz',
+    title: 'Quiz — HSC Practice Questions & Adaptive Learning',
+    description: 'Take HSC practice quizzes with adaptive AI on HSCAura. Test your knowledge, track progress, and improve your scores across chapters.',
+  });
   const { error: showError, success: showSuccess } = useNotification();
   const [questions, setQuestions] = useState([]);
   const [allQuestions, setAllQuestions] = useState([]);
@@ -270,8 +276,6 @@ export default function QuizPage() {
       setError('');
       try {
         if (!chapter) {
-          setError('No chapter selected. Please go back and select a chapter.');
-          setQuestions([]);
           setLoading(false);
           return;
         }
@@ -506,6 +510,37 @@ export default function QuizPage() {
         size="large" 
         color="cyan" 
       />
+    );
+  }
+
+  // No chapter selected — clean chapter-selection intro instead of a dead-end error
+  if (!chapter) {
+    return (
+      <PageShell className="flex flex-col items-center justify-center min-h-[calc(100vh-3.5rem)] py-12 px-4 text-center">
+        <div className="aura-glass aura-glass-card p-8 sm:p-12 max-w-md w-full">
+          <div className="text-4xl mb-4">🧠</div>
+          <h1 className="aura-headline text-2xl sm:text-3xl mb-2">Pick a Chapter to Start</h1>
+          <p className="aura-subhead text-slate-300 mb-8">
+            Select a chapter from your dashboard to begin a practice quiz. Your progress, streaks, and badges update as you play.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <Button
+              onClick={() => navigate('/dashboard')}
+              variant="primary"
+              className="w-full sm:w-auto"
+            >
+              Go to Dashboard
+            </Button>
+            <Button
+              onClick={() => navigate('/')}
+              variant="ghost"
+              className="w-full sm:w-auto"
+            >
+              Home
+            </Button>
+          </div>
+        </div>
+      </PageShell>
     );
   }
 
